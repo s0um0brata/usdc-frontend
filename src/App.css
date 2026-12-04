@@ -2017,3 +2017,9 @@ body {
   }
 }
 
+@media (min-width: 851px) {
+  .sidebar-close  {
+    display: none;
+  }
+}
+
