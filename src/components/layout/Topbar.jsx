@@ -57,7 +57,7 @@ function detectSearchType(value) {
   };
 }
 
-export default function Topbar() {
+export default function Topbar({ onMenuClick, sidebarOpen }) {
   const navigate = useNavigate();
   const searchRef = useRef(null);
 
@@ -157,7 +157,14 @@ export default function Topbar() {
 
   return (
     <header className="topbar">
-      <button className="mobile-menu" aria-label="Open navigation menu">
+      <button
+        className="mobile-menu"
+        onClick={onMenuClick}
+        aria-label={
+          sidebarOpen ? "Close navigation menu" : "Open navigation menu"
+        }
+        aria-expanded={sidebarOpen}
+      >
         <Menu size={21} />
       </button>
 
@@ -279,10 +286,6 @@ export default function Topbar() {
             </div>
           )}
         </div>
-
-        {/* <button className="icon-button" aria-label="Notifications">
-          <Bell size={19} />
-        </button> */}
       </div>
     </header>
   );
